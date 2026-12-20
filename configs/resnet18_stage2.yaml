@@ -1,0 +1,12 @@
+seed: 42
+model: resnet18
+pretrained: IMAGENET1K_V1
+stage: 2            # all layers unfrozen
+image_size: 128
+batch_size: 128
+lr: 1.0e-4
+optimizer: adam
+scheduler: cosine
+max_epochs: 10
+early_stopping_patience: 3
+augmentation: [random_resized_crop, horizontal_flip]

@@ -1,0 +1,9 @@
+seed: 42
+model: simple_cnn
+image_size: 32
+batch_size: 128
+lr: 1.0e-3
+optimizer: adam
+max_epochs: 20
+early_stopping_patience: 3
+val_fraction: 0.1

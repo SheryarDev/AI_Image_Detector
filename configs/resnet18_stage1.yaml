@@ -1,0 +1,9 @@
+seed: 42
+model: resnet18
+pretrained: IMAGENET1K_V1
+stage: 1            # head only, backbone frozen
+image_size: 128
+batch_size: 128
+lr: 1.0e-3
+optimizer: adam
+epochs: 3
