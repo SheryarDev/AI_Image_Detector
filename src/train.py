@@ -101,7 +101,8 @@ def main():
         num_workers=args.num_workers, seed=cfg["seed"],
     )
     if args.subset:
-        idx = list(range(args.subset))
+        # random sample (splits.csv is ordered by class, so the first N rows would be one class)
+        idx = random.Random(cfg["seed"]).sample(range(len(train_loader.dataset)), args.subset)
         sub = Subset(train_loader.dataset, idx)
         train_loader = DataLoader(sub, batch_size=cfg["batch_size"], shuffle=True)
         val_loader = train_loader  # sanity check: can the model memorise?

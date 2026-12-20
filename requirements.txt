@@ -11,3 +11,4 @@ Pillow
 wandb
 grad-cam
 jupyter
+kagglehub

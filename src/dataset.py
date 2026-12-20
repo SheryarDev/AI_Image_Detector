@@ -28,6 +28,12 @@ IMAGENET_STD = [0.229, 0.224, 0.225]
 def _list_images(root: Path, subset: str, cls: str):
     """Sorted relative paths of all images in root/subset/cls."""
     folder = root / subset / cls
+    if not folder.is_dir():
+        raise FileNotFoundError(
+            f"Folder not found: {folder}\n"
+            "--data-root must point to the CIFAKE folder that contains train/ and test/.\n"
+            "Get the data with: python data/download_data.py  (then use --data-root data/CIFAKE)"
+        )
     files = sorted(p for p in folder.iterdir() if p.suffix.lower() in IMAGE_EXTS)
     return [str(p.relative_to(root)) for p in files]
 
